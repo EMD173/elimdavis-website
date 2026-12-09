@@ -65,6 +65,13 @@
   .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:999px;padding:13px 26px;font-size:.98rem;}
   .btn-dark{background:var(--ink);color:var(--paper);}
   .btn-gold{background:var(--gold);color:#fff;}
+  .cred-grid .card{padding:24px 22px;}
+  .badges{list-style:none;margin-top:4px;}
+  .badges li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:.95rem;}
+  .badges li:first-child{border-top:0;}
+  .badges time{font-size:.82rem;color:var(--ink-soft);white-space:nowrap;}
+  .seal{display:block;width:20px;height:20px;clip-path:polygon(29% 2%,71% 2%,98% 29%,98% 71%,71% 98%,29% 98%,2% 71%,2% 29%);}
+  .seal.lav{background:#c9c6e0;} .seal.pch{background:#ebc4b2;} .seal.sge{background:#b7d4c6;} .seal.moc{background:#7a645b;}
   footer{border-top:1px solid var(--line);padding:34px 0 46px;font-size:.87rem;color:#94876f;}
   .foot-grid{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;}
   footer a{color:#94876f;}
@@ -211,6 +218,49 @@
         author of their own story.
       </p>
       <p><a href="index.html#builds"><strong>See the platforms →</strong></a></p>
+    </div>
+  </section>
+
+  <!-- CREDENTIALS -->
+  <section id="credentials">
+    <div class="wrap">
+      <p class="kicker">Credentials</p>
+      <h2>Thirteen Claude Academy badges, earned in 2026</h2>
+      <p class="lede" style="margin-top:0;">
+        Formal training from Anthropic's Claude Academy, from June to December 2026: how to
+        teach AI fluency to educators, how to work alongside AI day to day, and how AI tools
+        are built. Badges are issued by Anthropic; verification is available on request.
+      </p>
+      <div class="cards cred-grid" style="margin-top:28px;">
+        <div class="card">
+          <span class="tag">AI fluency and teaching</span>
+          <ul class="badges">
+            <li><i class="seal pch"></i><span>AI Capabilities and Limitations</span><time>Dec 2026</time></li>
+            <li><i class="seal lav"></i><span>Teaching AI Fluency</span><time>Jul 2026</time></li>
+            <li><i class="seal sge"></i><span>AI Fluency for Educators</span><time>Jul 2026</time></li>
+            <li><i class="seal pch"></i><span>AI Fluency: Framework and Foundations</span><time>Jun 2026</time></li>
+            <li><i class="seal moc"></i><span>AI Fluency for Builders</span><time>2026</time></li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="tag">Working with Claude</span>
+          <ul class="badges">
+            <li><i class="seal lav"></i><span>Building Effective Human-Agent Teams (beta)</span><time>Dec 2026</time></li>
+            <li><i class="seal lav"></i><span>Introduction to Claude Tag</span><time>Dec 2026</time></li>
+            <li><i class="seal sge"></i><span>Introduction to Claude Cowork</span><time>Jul 2026</time></li>
+            <li><i class="seal pch"></i><span>Claude 101</span><time>Jun 2026</time></li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="tag">Technical and building</span>
+          <ul class="badges">
+            <li><i class="seal pch"></i><span>Building with the Claude API</span><time>Jul 2026</time></li>
+            <li><i class="seal pch"></i><span>Claude Platform 101</span><time>Jul 2026</time></li>
+            <li><i class="seal sge"></i><span>Claude Code in Action</span><time>Jul 2026</time></li>
+            <li><i class="seal pch"></i><span>Claude Code 101</span><time>Jun 2026</time></li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 

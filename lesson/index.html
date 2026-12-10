@@ -455,6 +455,82 @@ footer{text-align:center;padding:44px max(5vw,16px) 36px;line-height:1.7}
  #s-nums .big{font-size:17px!important}
  #s-nums .sub{margin-top:3px}
 }
+/* THE BAR ON TOP OF THE FILM (Eli, 12/09/2026: "the words at the top has to tell what we're selling").
+   It sits on the film's top edge, outside the picture, so it is on screen the whole time the film plays and covers nothing.
+   The bar and the film share one width through .film. */
+body.deck #open .film{width:clamp(min(100%,320px),calc((100dvh - 418px)*16/9),100%);margin-inline:auto}
+@media(max-width:600px){body.deck #open .film{width:100%}}
+@media(min-width:601px){body.deck #open .film{width:clamp(min(100%,540px),calc((100dvh - 418px)*16/9),100%)}}
+body.deck #open .film .player{width:100%}
+.film{container-type:inline-size}
+.filmbar{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin:0;padding:9px 14px 10px;background:var(--ink);color:#f8efe1;box-shadow:0 0 0 1px var(--ink);text-align:left}
+.filmbar b{font:800 clamp(16px,2.9cqw,26px)/1.15 Fraunces,Georgia,serif;letter-spacing:-.005em;white-space:nowrap}
+.filmbar b i{font-style:normal;color:var(--butter);padding:0 .12em}
+.filmbar span{font:italic 500 clamp(12.5px,2.15cqw,19px)/1.2 Fraunces,Georgia,serif;color:#eadcc6;white-space:nowrap}
+.filmbar em{margin-left:auto;font:700 clamp(10.5px,1.25cqw,13px)/1 "Instrument Sans",sans-serif;font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--butter);white-space:nowrap}
+@media(max-width:600px){.filmbar{justify-content:center;text-align:center;padding:8px 10px 9px}.filmbar em{display:none}.filmbar b{font-size:clamp(16px,5.3cqw,22px)}.filmbar span{font-size:clamp(13px,4.2cqw,17px)}}
+/* the campaign opening: his hook sits right above the film; the film gives up a little height for it on short windows */
+.hook{font:800 clamp(19px,2.3vw,30px)/1.1 Fraunces,Georgia,serif;letter-spacing:-.01em;margin:0 auto clamp(12px,1.6vw,20px);text-wrap:balance}
+.hook i{font-weight:600;color:var(--gold)}
+body.deck #open .doing{margin-bottom:clamp(8px,1vw,14px)}
+body.deck #open .film{width:clamp(min(100%,320px),calc((100dvh - 506px)*16/9),100%)}
+@media(max-width:600px){body.deck #open .film{width:100%}body.deck #open h1{font-size:27px;margin:6px 0 8px}}
+@media(min-width:601px){body.deck #open .film{width:clamp(min(100%,540px),calc((100dvh - 506px)*16/9),100%)}}
+/* short laptop windows: the opening words tighten so the whole film and its controls stay above the bottom buttons */
+@media(min-width:601px) and (max-height:800px){
+ body.deck #open.hero,body.deck #open{padding-top:14px}
+ body.deck #open h1{font-size:clamp(26px,2.9vw,38px);margin:4px 0 6px}
+ body.deck #open .doing{font-size:16px;max-width:90ch;margin-bottom:6px}
+ body.deck #open .hook{font-size:20px;margin-bottom:10px}
+}
+/* the smallest phones: the play button shows on the first screen */
+@media(max-width:360px){
+ body.deck #open .eyebrow{font-size:10.5px;letter-spacing:.1em}
+ body.deck #open h1{font-size:23px;margin:4px 0 6px}
+ body.deck #open .doing{font-size:15px;line-height:1.3;margin-bottom:6px}
+ body.deck #open .hook{font-size:18px;margin-bottom:9px}
+}
+/* a narrow film drops the small tag so the bar stays one clean line; the line above the headline already says the first lesson is free */
+@container (max-width:640px){.filmbar em{display:none}}
+/* HIS BADGES in the "Now imagine yours" beat. Laid like the family photographs: a cream edge, a soft shadow, a small tilt. One comes, then the other. */
+#s-clip .stage{position:relative}
+.badges{position:absolute;pointer-events:none;z-index:2;display:flex;flex-direction:column;justify-content:center;gap:clamp(4px,1cqw,11px)}
+.badges img{flex:none;width:80%;height:auto;display:block;border:clamp(3px,.5cqw,6px) solid #fbf6ea;box-shadow:0 16px 28px -14px #2e2019aa,0 0 0 1px #2e201922;opacity:0;transform:translateY(8%) rotate(var(--r0,0deg));transition:opacity .5s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.badges img:nth-of-type(1){align-self:flex-start;--r:-2.5deg;--r0:-5deg}
+.badges img:nth-of-type(2){align-self:flex-end;--r:2deg;--r0:4.5deg;transition-delay:.2s}
+.badges p{margin:clamp(1px,.4cqw,5px) 0 0;text-align:center;font:600 clamp(9px,1.35cqw,13px)/1.2 "Instrument Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);opacity:0;transition:opacity .4s ease .45s}
+.badges.show img{opacity:1;transform:rotate(var(--r,0deg))}
+.badges.show p{opacity:1}
+.badges.row{flex-direction:row;flex-wrap:wrap;align-content:center;justify-content:space-between;gap:5px 0}
+.badges.row img{width:48.5%;align-self:center}
+.badges.row p{flex:0 0 100%;margin:0;font-size:9.5px;letter-spacing:.1em}
+/* EXAMPLES FOR EVERYONE, on Who this is for: the names are buttons, one example under them. Quiet: hairlines, square, one accent. */
+.whoask{margin:26px 0 0;font-size:15px;color:var(--soft)}
+.whoask b{color:var(--ink);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px;margin-right:8px}
+.whoask+.who{margin-top:10px}
+.who button{font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid transparent;border-radius:0;padding:5px 0 3px;min-height:40px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.who button:hover{border-bottom-color:var(--line)}
+.who button[aria-pressed="true"]{color:var(--gold);border-bottom-color:currentColor}
+.who button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.eg{margin-top:18px;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);padding:16px 0 14px;display:grid;gap:8px;max-width:760px}
+.egk{margin:0;font:700 12px/1.2 "Instrument Sans",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.egl{margin:0;font:500 clamp(17px,1.9vw,22px)/1.3 Fraunces,Georgia,serif;display:grid;grid-template-columns:170px minmax(0,1fr);gap:0 14px;align-items:baseline}
+.egl b{font:700 11.5px/1.5 "Instrument Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.egn{margin:0;font-size:14px;font-weight:600}
+.egn:empty{display:none}
+.egr{margin:2px 0 0;font-size:13.5px}
+.egr a,.egall a,.badgelist a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.egall{margin:14px 0 0;font-size:13.5px;line-height:1.5;color:var(--soft);max-width:760px}
+@media(max-width:600px){.egl{grid-template-columns:1fr}.egl b{display:block}.eg{padding:14px 0 12px}}
+/* the thirteen badges, folded under their count */
+.badgelist{margin-top:8px}
+.badgelist summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:10px;font:700 12px/1 "Instrument Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;min-height:40px}
+.badgelist summary::-webkit-details-marker{display:none}
+.badgelist summary::before{content:"+";display:inline-grid;place-items:center;width:20px;height:20px;border:1px solid var(--ink);font:400 15px/1 "Instrument Sans",sans-serif;transition:transform .3s}
+.badgelist[open] summary::before{transform:rotate(45deg)}
+.badgelist p{margin:8px 0 0;font-size:14.5px;line-height:1.55}
+.badgelist p b{display:block;font:700 11px/1.6 "Instrument Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.badgelist p a{font-size:12px}
 </style>
 </head>
 <body>
@@ -468,10 +544,17 @@ footer{text-align:center;padding:44px max(5vw,16px) 36px;line-height:1.7}
 
 <header class="band hero" id="open" data-pg data-next="Interested?">
  <div class="wrap">
-  <p class="eyebrow">Launch offer · first 20 sign-ups</p>
-  <h1>What do you need? <i>Bring your best shot.</i></h1>
-  <p class="doing">I'm going to run you through some of the possibilities that you can do with artificial intelligence and slide presentation and creation and data analysis and things like that.</p>
+  <!-- THE CAMPAIGN OPENING (Eli, 12/09/2026: "That's the first thing they're gonna see"). Four jobs, top to bottom: the offer, the promise, the proof, his hook.
+       Before this the block read: "Launch offer · first 20 sign-ups" / "What do you need? Bring your best shot." /
+       "I'm going to run you through some of the possibilities that you can do with artificial intelligence and slide presentation and creation and data analysis and things like that." -->
+  <p class="eyebrow">Free first lesson · first 20 sign-ups</p>
+  <h1>With artificial intelligence, <i>the limit is your imagination.</i></h1>
+  <!-- Eli, 12/09/2026: "Let's make it mine so there is no issue". "dynamite presentation" is his own phrase from earlier the same night; the line no longer carries another maker's product name. -->
+  <p class="doing">We make dynamite presentations that look better than PowerPoint.</p>
+  <p class="hook">What do you need? <i>Bring your best shot.</i></p>
 
+  <div class="film">
+  <p class="filmbar"><b>AI literacy <i aria-hidden="true">·</i> Building skills</b><span>with artificial intelligence</span><em>First lesson free</em></p>
   <div class="player idle" id="player" tabindex="0" aria-roledescription="short commercial" aria-label="A short commercial in eight scenes, with guitar music">
    <img class="bg on" src="grandparents-1944.jpg" alt="Three people in 1944: a man in an Army uniform between two women in long coats">
    <img class="bg" src="fam-2.jpg" alt="Family photograph" style="object-position:50% 22%">
@@ -500,6 +583,10 @@ footer{text-align:center;padding:44px max(5vw,16px) 36px;line-height:1.7}
    <section class="scene" id="s-clip"><div class="stage">
     <div class="clipcard" id="card"><video id="clip" data-sound="" muted loop playsinline preload="auto" src="basquiat-clip.mp4"></video><span class="lens" id="lens"><canvas id="lensc" width="74" height="93" aria-hidden="true"></canvas></span><span class="chip" id="chip">Faces blurred</span><span class="spk" id="spk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w w1" d="M16 9.5a3.5 3.5 0 0 1 0 5"/><path class="w w2" d="M18.5 7a7 7 0 0 1 0 10"/><path class="x" d="M16.5 9.5l4.5 5M21 9.5l-4.5 5"/></svg></span><span class="ptr" id="ptr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.5 3.5 6.5-2.5 1.3L10.5 14 6 18z"/></svg></span></div>
     <div><p class="kick" id="ck"></p><p class="big" id="cb" style="font-size:clamp(20px,4.88cqw,56px)"></p><p class="sub" id="cs"></p></div>
+    <!-- HIS BADGES (Eli, 12/09/2026: "My badges can be displayed on the video where it say what do you imagine we can us some of that time").
+         Two course completion badges issued to Eli Davis by Claude Academy on December 9, 2026. The pictures are the badges as issued, whole, with the line of small print under each card trimmed off.
+         They are laid in the space the clip leaves when it is swiped away, while the line reads "Now imagine yours." -->
+    <div class="badges" id="badges"><img src="badge-ai-capabilities-and-limitations.jpg" alt="Course completion badge: AI capabilities and limitations. Presented to Eli Davis. Claude Academy, issued December 9, 2026." width="1200" height="818"><img src="badge-introduction-to-claude-tag.jpg" alt="Course completion badge: Introduction to Claude Tag. Presented to Eli Davis. Claude Academy, issued December 9, 2026." width="1200" height="818"><p>2 of my 13 badges · Claude Academy</p></div>
    </div></section>
 
    <section class="scene" id="s-chart"><div class="stage wide">
@@ -549,6 +636,7 @@ footer{text-align:center;padding:44px max(5vw,16px) 36px;line-height:1.7}
    <button class="gate" id="gate" aria-label="Play the commercial">
     <div><div class="pl"><svg viewBox="0 0 24 24" fill="#fff"><path d="M5 3l16 9-16 9z"/></svg></div><b>Press play</b><small>A minute and forty · sound on.<span class="more"> That's me on guitar. I had artificial intelligence engineer the sound.</span></small></div>
    </button>
+  </div>
   </div>
 
  </div>
@@ -615,7 +703,19 @@ footer{text-align:center;padding:44px max(5vw,16px) 36px;line-height:1.7}
    <div><h3>You're just starting out</h3><p>You've never really used AI, but you know it's a skill you should have. We'll go at your pace and set things up together, step by step.</p></div>
    <div><h3>You're using it, and want more</h3><p>You've been prompting for a while, but you're not sure you're using it to its full capability. We'll push into agents, workflows and the setup that makes the difference.</p></div>
   </div>
+  <!-- EXAMPLES FOR EVERYONE (Eli, 12/09/2026: "It's not just for k 12 this is for everyone look who I said ... they could use examples recipt is good").
+       Each name below is a button. Touch one and it shows one thing that person could bring and could leave with, and the receipt: Anthropic's own published example of that same job.
+       The example lines are the machine's wording, his to refuse. The names are his list. Read 12/09/2026; check a receipt link again before changing its example. -->
+  <p class="whoask"><b>Touch who you are.</b> Here is one thing you could bring.</p>
   <p class="who" id="who"></p>
+  <div class="eg" id="eg" aria-live="polite">
+   <p class="egk" id="egk"></p>
+   <p class="egl"><b>You could bring</b><span id="egb"></span></p>
+   <p class="egl"><b>You could leave with</b><span id="ego"></span></p>
+   <p class="egn" id="egn"></p>
+   <p class="egr"><a id="egr" href="#" target="_blank" rel="noopener">The receipt: Anthropic's own example</a></p>
+  </div>
+  <p class="egall">It is for everyone. In Anthropic's published usage data (May 2026), conversations matched work tasks from all 22 job fields it tracks, from computing to teaching to health care. <a href="https://www.anthropic.com/economic-index" target="_blank" rel="noopener">See the data</a></p>
  </div>
 </section>
 
@@ -626,7 +726,16 @@ footer{text-align:center;padding:44px max(5vw,16px) 36px;line-height:1.7}
    <p class="lede" style="margin-top:14px">I'm Eli Davis: educator, church guitarist, and Ph.D. candidate at the University of South Carolina. My dissertation is on generative AI and agentic technology in education, so this is my research as much as my craft. I got into coding through a graduate statistics course, where we had to learn RStudio, and I haven't stopped building since. Through 4 Black Centuries LLC, I help educators and professionals use AI with skill, with soul and with care.</p>
    <ul class="creds">
     <li>Dissertation research on generative and agentic AI in education</li>
-    <li>13 Claude Academy certifications from Anthropic, in AI fluency, teaching and building. <a href="https://elimdavis.com/ai.html#credentials">See the credentials</a></li>
+    <!-- Eli, 12/09/2026: "name credentials" and "Does it name all those f my badges". The thirteen names are from his own list at elimdavis.com/ai.html#credentials (read 12/09/2026).
+         Before this the line read: "13 Claude Academy certifications from Anthropic, in AI fluency, teaching and building. See the credentials".
+         "certifications" became "badges": that is the word on the badges themselves ("Course completion badge"), on his site, and in his mouth ("my badges"). The two verify links are printed on the two badge files he downloaded 12/09/2026. -->
+    <li>13 Claude Academy badges from Anthropic, earned June to December 2026, in AI fluency, teaching and building.
+     <details class="badgelist"><summary>See all 13 by name</summary>
+      <p><b>AI fluency and teaching</b>AI Capabilities and Limitations <a href="https://academy.claude.com/verify/13e1ce7b2bb0832477387573c49754f8" target="_blank" rel="noopener">verify</a> · Teaching AI Fluency · AI Fluency for Educators · AI Fluency: Framework and Foundations · AI Fluency for Builders</p>
+      <p><b>Working with Claude</b>Building Effective Human-Agent Teams (beta) · Introduction to Claude Tag <a href="https://academy.claude.com/verify/ef014303b1169cec6ec6e9d73efe3fd6" target="_blank" rel="noopener">verify</a> · Introduction to Claude Cowork · Claude 101</p>
+      <p><b>Technical and building</b>Building with the Claude API · Claude Platform 101 · Claude Code in Action · Claude Code 101</p>
+      <p><a href="https://elimdavis.com/ai.html#credentials">The list with dates, on my site</a></p>
+     </details></li>
     <li>An educator first, so patience comes standard</li>
    </ul>
   </div>
@@ -716,7 +825,24 @@ const steps=[
  ['Weekly','One hour a week, online','Steady lessons built around your goals, with practice in between. Fluency, the way languages are learned.']];
 $('steps').innerHTML=steps.map(s=>`<li><span class="when">${s[0]}</span><div><h3>${s[1]}</h3><p>${s[2]}</p></div></li>`).join('');
 const who=['Educators','Professors','Engineers','Doctors','Writers','Authors','Researchers','Small-business owners','Grad students'];
-$('who').innerHTML=who.concat(['The just-curious']).map(w=>`<span>${w}</span>`).join('');
+/* one example for each name: [what they could bring, what they could leave with, the receipt (Anthropic's own published example), a note] */
+const U='https://academy.claude.com/use-cases/';
+const egs={
+ 'Educators':['a photo of a textbook page your students can\'t all read.','that same page rewritten for each reading level in your room.',U+'adapt-a-standard-textbook-page-to-every-reading-level','No child\'s name goes in.'],
+ 'Professors':['your syllabus and the order you keep second-guessing.','a map of which weeks depend on which, and where you have room to move.',U+'plan-your-syllabus-see-which-weeks-are-locked',''],
+ 'Engineers':['a written procedure that only makes sense to you.','that procedure drawn as a flowchart your whole team can follow.',U+'create-a-process-flowchart',''],
+ 'Doctors':['the papers behind a talk you have to give.','the slides for that talk, drafted from your own sources.',U+'turn-research-into-presentations','No patient\'s information goes in.'],
+ 'Writers':['a few pieces you wrote, in your own voice.','AI set up to draft the way you write, so you spend your time on the ideas.',U+'my-voice',''],
+ 'Authors':['one chapter or one article.','that piece adapted for every place you post, ready to bring readers to the book.',U+'adapt-content-across-platforms',''],
+ 'Researchers':['a paper you lean on, and its data.','its statistics checked against the raw numbers before you cite it.',U+'verify-statistics-from-raw-data',''],
+ 'Small-business owners':['a year of invoices.','a spreadsheet that organizes them the way you work.',U+'organize-your-business-finances',''],
+ 'Grad students':['your topic and a stack of sources.','a plan for your literature review.',U+'plan-your-literature-review',''],
+ 'The just-curious':['whatever is on your desk this week.','a clear picture of what AI can do with it.',U+'explore-what-claude-can-do-for-you','']};
+function egShow(w){const e=egs[w];if(!e)return;$('egk').textContent=w;$('egb').textContent=e[0];$('ego').textContent=e[1];$('egr').href=e[2];$('egn').textContent=e[3];
+ [...$('who').children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===w?'true':'false'))}
+$('who').innerHTML=who.concat(['The just-curious']).map(w=>`<button type="button" aria-pressed="false">${w}</button>`).join('');
+$('who').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)egShow(b.textContent)});
+egShow(who[0]);
 const sel=$('role');
 sel.innerHTML+=who.map(w=>`<option>${w.replace(/s$/,'')}</option>`).join('')+'<option>Something else</option>';
 document.querySelector('.spots').innerHTML='<i></i>'.repeat(20);
@@ -837,7 +963,11 @@ function clipSoundLoad(){const f=clip.dataset.sound;clipSndOK=false;durs[3]=1670
 function duck(to){clearInterval(duckT);duckT=setInterval(()=>{let v=trk.volume+(to-trk.volume)*.3;if(Math.abs(to-v)<.03)v=to;try{trk.volume=v}catch(e){}if(v===to)clearInterval(duckT)},40)}
 function clipSoundOff(){try{clipSnd.pause()}catch(e){}clearInterval(duckT);$('spk').className='spk';$('ptr').className='ptr'}
 clipSoundLoad();
+/* his badges land where the clip was. The box is measured from the clip card each time, so it fits the wide film and the square phone film alike. */
+function badgesPlace(){const c=$('card'),b=$('badges'),row=$('player').clientWidth<=520;b.classList.toggle('row',row);
+ b.style.cssText=row?`left:0;width:100%;top:${c.offsetTop}px;height:${c.offsetHeight}px`:`left:${c.offsetLeft}px;top:${c.offsetTop}px;width:${c.offsetWidth}px;height:${c.offsetHeight}px`}
 function clipScene(){
+ $('badges').className='badges';
  if(!lensRun){lensRun=true;requestAnimationFrame(lensLoop)}
  const S=clipSndOK,spk=$('spk'),ptr=$('ptr'),T=S?[0,3300,9500,11600,14100,15700]:null;clipSoundOff();
  if(S){
@@ -857,6 +987,7 @@ function clipScene(){
  at(5750,()=>{lens.className='lens face';say('Move <i>the blur.</i>','And you can bring it back.')});
  at(6350,()=>lens.className='lens');
  $('chip').classList.remove('show');try{clip.currentTime=0;const pr=clip.play();if(pr)pr.catch(()=>{})}catch(e){}
+ at((T?T[5]:moves[5][0])-700,()=>{badgesPlace();$('badges').classList.add('show')});
  moves.forEach((m,n)=>at(T?T[n]:m[0],()=>{
   if(m[1]){card.className='clipcard';void card.offsetWidth;card.classList.add(m[1])}
   if(n===1)$('chip').classList.add('show');
@@ -978,7 +1109,7 @@ function tick(now){
  }
  requestAnimationFrame(tick);
 }
-function begin(){if(started)return;started=true;gate.remove();$('credit').remove();$('player').classList.remove('idle');show(0);setPlay(true);if(innerWidth<=600)try{$('player').scrollIntoView({block:'center',behavior:still?'auto':'smooth'})}catch(e){}setTimeout(()=>$('note1').classList.add('on'),350);setTimeout(()=>$('note1').classList.remove('on'),3700)}
+function begin(){if(started)return;started=true;gate.remove();$('credit').remove();$('player').classList.remove('idle');show(0);setPlay(true);if(innerWidth<=600)try{$('player').parentNode.scrollIntoView({block:'center',behavior:still?'auto':'smooth'})}catch(e){}setTimeout(()=>$('note1').classList.add('on'),350);setTimeout(()=>$('note1').classList.remove('on'),3700)}
 gate.addEventListener('click',begin);
 pp.addEventListener('click',()=>{if(pp.textContent==='↻'){show(0,true);setPlay(true)}else{setPlay(!playing);try{if(playing){const pr=trk.play();if(pr)pr.catch(()=>{})}else trk.pause()}catch(e){}}});
 $('snd').addEventListener('click',()=>{trk.muted=!trk.muted;clipSnd.muted=trk.muted;$('snd').setAttribute('aria-pressed',trk.muted);$('snd').setAttribute('aria-label',trk.muted?'Turn music on':'Mute music');$('wave').style.display=trk.muted?'none':''});

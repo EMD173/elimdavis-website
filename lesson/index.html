@@ -4,15 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bring Your Best Shot</title>
-<meta name="description" content="A free 60-minute AI lesson with Eli Davis: one-on-one, online. What do you need? Bring your best shot.">
+<meta name="description" content="A free 60-minute AI lesson with Eli M. Davis: artificial intelligence for your slides, presentations and data. One-on-one, online. Bring your best shot.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Eli M. Davis">
-<meta property="og:title" content="What do you need? Bring your best shot.">
-<meta property="og:description" content="A free 60-minute AI lesson with Eli Davis: one-on-one, online.">
+<meta property="og:title" content="Free AI lesson: artificial intelligence for your slides, presentations and data">
+<meta property="og:description" content="60 minutes, one-on-one, online, with Eli M. Davis. First 20 sign-ups. Bring your best shot.">
 <link rel="canonical" href="https://elimdavis.com/lesson/">
 <meta property="og:url" content="https://elimdavis.com/lesson/">
-<meta property="og:image" content="https://elimdavis.com/lesson/share-card.jpg">
-<meta name="twitter:image" content="https://elimdavis.com/lesson/share-card.jpg">
+<meta property="og:image" content="https://elimdavis.com/lesson/share-card-2.jpg">
+<meta name="twitter:image" content="https://elimdavis.com/lesson/share-card-2.jpg">
+<meta property="og:image:alt" content="Free AI lesson with Eli M. Davis: artificial intelligence for your slides, presentations and data. 60 minutes, one-on-one, online. Beside the words, a 1944 photograph of a man in an Army uniform between two women in long coats.">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -419,6 +420,41 @@ footer{text-align:center;padding:44px max(5vw,16px) 36px;line-height:1.7}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}}
 /* phone: the three bottom buttons sit in one row with air between them */
 @media(max-width:600px){body.deck .pager{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-inline:12px}body.deck .pager button{flex:none;white-space:nowrap;padding:0 12px;letter-spacing:.08em;font-size:11px}body.deck .pager .mid{flex:none}body.deck .pager #pgb{font-size:0;min-width:46px;padding:0}body.deck .pager #pgb i{font-size:15px}body.deck .pager #pgn{display:none}}
+/* PHONE FILM (Eli, 12/09/2026: "the presentation slides on the phone are too big and it's covering up the words").
+   A 16:9 film on a phone is about 338 by 190, too small for the words. On a phone the film is square instead,
+   the picture sits on top, the words sit under it, and nothing goes under the play controls.
+   Check any change with phone-check.js at six phone sizes. */
+@media(max-width:600px){body.deck #open .player,.player{aspect-ratio:1/1;width:100%}}
+/* on a wide but short window the film stays 16:9 and never drops under 540 wide, so the phone layout below never lands in a short wide film */
+@media(min-width:601px){body.deck #open .player{width:clamp(min(100%,540px),calc((100dvh - 374px)*16/9),100%)}}
+@container (max-width:520px){
+ .scene{padding:5% 6% 54px}
+ .stage,.stage.wide{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:10px;justify-items:center;text-align:center}
+ .stage>:first-child{max-width:100%}
+ .stage.wide>:first-child{width:100%;justify-self:stretch}
+ .nb{gap:6px;align-content:center}
+ .tiles{gap:2.5%}
+ .tile{padding:6px 8px;border-radius:8px;box-shadow:2px 2px 0 var(--ink)}
+ .tile b{font-size:clamp(14px,5cqw,18px)}
+ .tile span{display:block;font-size:clamp(7px,2.4cqw,8.5px);line-height:1.2;margin-top:2px}
+ .tb{font-size:clamp(7.5px,2.7cqw,9.5px);line-height:1.35;border-radius:8px}
+ .tb th,.tb td{padding:.22em .6em}
+ .nb small{font-size:clamp(6.5px,2.2cqw,8px);line-height:1.2}
+ #s-nums .sub{font-size:clamp(11px,3.5cqw,12.5px)}
+ .stage .sub{margin-inline:auto}
+ .yr{justify-content:center;gap:.1em .7em}
+ .kick{margin-bottom:5px}
+ .sub{margin-top:6px}
+}
+/* the smallest phones (a 320-wide screen gives a 288 film) */
+@container (max-width:300px){
+ .scene{padding:4% 5% 50px}
+ .board{font-size:13px}
+ .tile{padding:4px 6px}
+ .tb th,.tb td{padding:.14em .55em}
+ #s-nums .big{font-size:17px!important}
+ #s-nums .sub{margin-top:3px}
+}
 </style>
 </head>
 <body>
@@ -711,8 +747,9 @@ function famScene(){
 const qs=new URLSearchParams(location.search),fullTake=qs.get('take')==='full',musicStart=fullTake?Math.max(0,+qs.get('start')||0):0;
 const filmMs=()=>{let t=0;for(let j=0;j<cur;j++)t+=durs[j];return t+elapsed+(playing?performance.now()-t0:0)};
 const musicPos=()=>musicStart+filmMs()/1000;
-/* only move the music when it has slipped from the film; a jump on every scene change is heard as a skip */
-function syncMusic(){try{if(Math.abs(trk.currentTime-musicPos())>.3)trk.currentTime=musicPos();trk.volume=1;const pr=trk.play();if(pr)pr.catch(()=>{})}catch(e){}}
+/* the music plays straight through. It is moved only when the viewer jumps to a scene, or when it is far off the film
+   (back from another tab). Moving it at every scene change is heard on a phone as the music cutting off (Eli, 12/09/2026). */
+function syncMusic(jump){try{const d=Math.abs(trk.currentTime-musicPos());if(jump?d>.3:d>4)trk.currentTime=musicPos();trk.volume=1;const pr=trk.play();if(pr)pr.catch(()=>{})}catch(e){}}
 /* hold the whole track in memory so it can jump to any scene on any server (a plain file server cannot seek) */
 fetch(fullTake?'music-workshop/guitar-full-master.mp3':'track-from-second-note-soft.mp3').then(r=>r.ok?r.blob():Promise.reject()).then(b=>{
  trk.addEventListener('loadedmetadata',()=>{if(!started)return;try{trk.currentTime=musicPos();if(playing){const pr=trk.play();if(pr)pr.catch(()=>{})}}catch(e){}},{once:true});
@@ -912,7 +949,7 @@ function numsScene(){
  at(8800,()=>{set('Spin in. Fade out. <i>Pop.</i>','Whatever the moment calls for.');nb.classList.add('spin')});
  at(10600,()=>nb.classList.add('out'));
 }
-function show(i){
+function show(i,jump){
  timers.forEach(clearTimeout);timers=[];aiStop();
  cur=(i+scenes.length)%scenes.length;elapsed=0;t0=sceneT=performance.now();
  scenes.forEach((s,j)=>{s.classList.toggle('on',j===cur);s.setAttribute('aria-hidden',j!==cur)});
@@ -920,7 +957,7 @@ function show(i){
  if(!started)return;
  const id=scenes[cur].id;
  if(id!=='s-fam'){$('player').classList.remove('fam');bgs.forEach(b=>b.classList.remove('laid'));bgShow(0,false)}
- syncMusic();
+ syncMusic(jump);
  if(id==='s-fam')famScene();else if(id==='s-names')namesScene();else if(id==='s-hist')histScene();else if(id==='s-clip')clipScene();else if(id==='s-chart')chartScene();else if(id==='s-nums')numsScene();
  if(id!=='s-clip'){try{clip.pause()}catch(e){}clipSoundOff();try{trk.volume=1}catch(e){}}
 }
@@ -937,16 +974,16 @@ function tick(now){
  if(playing){
   const p=Math.min(1,(elapsed+now-t0)/durs[cur]);bars[cur].style.width=(p*100)+'%';
   if(cur===scenes.length-1){try{trk.volume=Math.max(0,Math.min(1,(1-p)*durs[cur]/2500))}catch(e){}}
-  if(p>=1){if(cur===scenes.length-1){setPlay(false);try{trk.pause()}catch(e){}pp.textContent='↻';pp.setAttribute('aria-label','Replay')}else show(cur+1)}
+  if(p>=1){if(cur===scenes.length-1){setPlay(false);try{trk.pause()}catch(e){}pp.textContent='↻';pp.setAttribute('aria-label','Replay')}else{const over=Math.max(0,Math.min(250,elapsed+now-t0-durs[cur]));show(cur+1);elapsed=over}}
  }
  requestAnimationFrame(tick);
 }
-function begin(){if(started)return;started=true;gate.remove();$('credit').remove();$('player').classList.remove('idle');show(0);setPlay(true);setTimeout(()=>$('note1').classList.add('on'),350);setTimeout(()=>$('note1').classList.remove('on'),3700)}
+function begin(){if(started)return;started=true;gate.remove();$('credit').remove();$('player').classList.remove('idle');show(0);setPlay(true);if(innerWidth<=600)try{$('player').scrollIntoView({block:'center',behavior:still?'auto':'smooth'})}catch(e){}setTimeout(()=>$('note1').classList.add('on'),350);setTimeout(()=>$('note1').classList.remove('on'),3700)}
 gate.addEventListener('click',begin);
-pp.addEventListener('click',()=>{if(pp.textContent==='↻'){show(0);setPlay(true)}else{setPlay(!playing);try{if(playing){const pr=trk.play();if(pr)pr.catch(()=>{})}else trk.pause()}catch(e){}}});
+pp.addEventListener('click',()=>{if(pp.textContent==='↻'){show(0,true);setPlay(true)}else{setPlay(!playing);try{if(playing){const pr=trk.play();if(pr)pr.catch(()=>{})}else trk.pause()}catch(e){}}});
 $('snd').addEventListener('click',()=>{trk.muted=!trk.muted;clipSnd.muted=trk.muted;$('snd').setAttribute('aria-pressed',trk.muted);$('snd').setAttribute('aria-label',trk.muted?'Turn music on':'Mute music');$('wave').style.display=trk.muted?'none':''});
-segs.querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',()=>{begin();show(i);if(!playing)setPlay(true)}));
-$('player').addEventListener('keydown',e=>{if(!started)return;if(e.key==='ArrowRight')show(cur+1);else if(e.key==='ArrowLeft')show(cur-1)});
+segs.querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',()=>{begin();show(i,true);if(!playing)setPlay(true)}));
+$('player').addEventListener('keydown',e=>{if(!started)return;if(e.key==='ArrowRight')show(cur+1,true);else if(e.key==='ArrowLeft')show(cur-1,true)});
 /* my guitar, as a wave you can touch: click it, move it around */
 const wav=new Audio(),w2=$('wave2');let wpk=null,wdrag=false,wload=false;
 function wavPause(){try{wav.pause()}catch(e){}}

@@ -64,6 +64,11 @@ p{margin:0}a{color:inherit}
 .big i,.gold{color:var(--gold)}
 .sub{font-size:clamp(13px,2cqw,22px);color:var(--soft);margin-top:14px;max-width:44ch;margin-inline:auto}
 .kick{font-size:clamp(12px,1.67cqw,18px);color:var(--gold);font-weight:600;margin-bottom:10px}
+.kick.lg{font-size:clamp(16.5px,3.1cqw,34px);line-height:1.25;margin-bottom:clamp(8px,1.6cqw,18px);text-wrap:balance}
+.kick.lg b{display:block;color:var(--ink);font-weight:700}
+.diss{margin:14px 0 0;font:640 clamp(22px,2.5vw,32px)/1.14 Fraunces,Georgia,serif;letter-spacing:-.01em;text-wrap:balance;max-width:24em}
+.diss b{display:block;font-weight:700}
+.diss i{display:block;margin-top:.25em;font-weight:520;color:var(--gold)}
 .in>*{opacity:0;transform:translateY(20px);filter:blur(6px)}
 .scene.on .in>*{animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards}
 .scene.on .in>*:nth-child(2){animation-delay:.6s}.scene.on .in>*:nth-child(3){animation-delay:1.2s}.scene.on .in>*:nth-child(4){animation-delay:1.8s}
@@ -613,7 +618,8 @@ body.deck #open .film{width:clamp(min(100%,320px),calc((100dvh - 506px)*16/9),10
    </div></section>
 
    <section class="scene"><div class="in">
-    <p class="kick">My dissertation is on agentic AI</p>
+    <!-- Eli, 12/10/2026: "it says, my dissertation is agentic technology ... that needs to be bigger because it's really small. And I want to say PhD, ABD." -->
+    <p class="kick lg"><b>Eli Davis, PhD, ABD</b>My dissertation is on agentic AI</p>
     <p class="big">It's all about <i>the setup.</i></p>
     <p class="sub">And you've got to know how to use it. That part, I teach.</p>
    </div></section>
@@ -646,12 +652,15 @@ body.deck #open .film{width:clamp(min(100%,320px),calc((100dvh - 506px)*16/9),10
  <div class="wrap">
   <p class="eyebrow">Interested?</p>
   <h2>You could bring whatever <i>difficult problems</i> you have.</h2>
+  <!-- Eli, 12/10/2026: "number 5 in the table ... is too long and it doesn't make sense" and "for number 1 for this one, it should be presentation design".
+       Row 5 was "Being an assistant for understanding what artificial intelligence can do"; it keeps his words "understanding what artificial intelligence can do", shortened to AI.
+       "A dynamite presentation" was row 3; presentations now lead as row 1 in his new words. "Dynamite presentations" is still said at the top of the page. -->
   <ol class="bring">
+   <li>Presentation design</li>
    <li>Data analysis</li>
    <li>Computation</li>
-   <li>A dynamite presentation</li>
    <li>Agentic technology for work</li>
-   <li>Being an assistant for understanding what artificial intelligence can do</li>
+   <li>Understanding what AI can do</li>
    <li>Save time</li>
    <li><span>Bridge the skill gap<small>Don't know an app that well? AI can assist you with it, and you open up to way more features.</small></span></li>
   </ol>
@@ -723,9 +732,11 @@ body.deck #open .film{width:clamp(min(100%,320px),calc((100dvh - 506px)*16/9),10
  <div class="wrap about">
   <div>
    <h2>Who's <i>teaching</i></h2>
-   <p class="lede" style="margin-top:14px">I'm Eli Davis: educator, church guitarist, and Ph.D. candidate at the University of South Carolina. My dissertation is on generative AI and agentic technology in education, so this is my research as much as my craft. I got into coding through a graduate statistics course, where we had to learn RStudio, and I haven't stopped building since. Through 4 Black Centuries LLC, I help educators and professionals use AI with skill, with soul and with care.</p>
+   <!-- Eli, 12/10/2026: the dissertation line "needs to be bigger because it's really small. And I want to say PhD, ABD."
+        The sentence was inside the paragraph and again as the first bullet; it is now the big line of this page, said once. The paragraph keeps "Ph.D. candidate" as the plain words for ABD. -->
+   <p class="diss"><b>Eli Davis, PhD, ABD</b><i>My dissertation is on generative AI and agentic technology in education.</i></p>
+   <p class="lede" style="margin-top:14px">I'm Eli Davis: educator, church guitarist, and Ph.D. candidate at the University of South Carolina. This is my research as much as my craft. I got into coding through a graduate statistics course, where we had to learn RStudio, and I haven't stopped building since. Through 4 Black Centuries LLC, I help educators and professionals use AI with skill, with soul and with care.</p>
    <ul class="creds">
-    <li>Dissertation research on generative and agentic AI in education</li>
     <!-- Eli, 12/09/2026: "name credentials" and "Does it name all those f my badges"; then "It say my two badges".
          THE COUNT: his Claude Academy account (academy.claude.com/dashboard, read 12/09/2026) shows 12 badges issued, and "AI Fluency for builders: 1 quiz to go".
          His site (elimdavis.com/ai.html#credentials) lists thirteen, with AI Fluency for Builders as the thirteenth. This page went live on 12/09/2026 saying 13 and naming it.
